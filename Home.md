@@ -17,4 +17,34 @@ The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors 
 
 Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The I2C pull-up resisters on the LCD display, along with all the other pull-ups, proved too much, so those were removed.  The relay board has four relays, three of which are used.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay installed in the spa's controller that allows the spa to power its electric heater.  It does this by interrupting or passing through the 12VDC from the spa's controller to the heavy-current relay in the spa that controls 240VAC power to the spa's electric heater.  Thus, the changes to the spa were all in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
 
+## History
+
+The system was originally built in 2009 with four used solar-thermal panels that were being sold for scrap metal.  Initially, there was no thermal mass and the panels just heated pool water.  After the pool (17,000 gallons) reached 98F one July, we sought to take better advantage of the surplus solar-thermal power.  A test system using a horse trough from a feed supply store as a thermal mass had a positive result.  We found two 4'x8' sheets of 11 gauge stainless steel that were surplus and had a firm bend the pieces in half, weld them together, weld an additional 4'x4' side to make an open box.  This firm also welded six threaded 1" stainless steel bungs.  Four of these pass-through bungs were for heat exchangers, one for the drain, and one for the water return (from the panels).  The drain feeds a maintenance drain as well as the solar pump input.  One of the heat exchangers was for the domestic hot water and one was for floor hydronic heating.  The floor heating did not work out well as the time of the year when it is needed the most was also when there was little spare thermal energy.  For 15 years, the system produced domestic hot water.  In late 2024 we constructed a better roof for the thermal mass and before installing it, we checked for leaks in the tank.
+
+It turned out that the tank had many leaks.  These were the result of the stick welding that happened in 2009 that was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water the tank holds, resulted in many seeps, or slow leaks.  In late 2024, we removed the insulation and heat exchangers and refinished the tank.  We welded new sections in some places, but there were too many leaks to fix that way.  We turned to using epoxy and had to go through several different types of epoxy and several passes of application.
+
+We did not re-install the floor-heating heat exchanger, but did install a new stainless steel tube to form a heat exchanger for the spa.  We placed that heat exchanger's ports at the top of the tank on the side closest to the spa.  By being on the top, they are just above the water line so that if the connections leak, it won't matter.  
+
+## Parts List
+
+1. SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
+2. SparkFun Qwiic Quad Relay
+3. SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
+4. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
+5. Adafruit DS3231 Precision RTC Breakout
+
+## Problems
+
+The Sparkfun 4-relay board proved to have an unreliable 5VDC power supply.  We went through several of these before giving up and installing an external 12V-to-5VDC buck converter to generate reliable 5VDC for this relay board and other things.
+
+The Sparkfun 4-SSR board, now discontinued, was also unreliable.  We wound up just using it for its SSRs and its ability to hold them mechanically.  We control the SSRs directly from discrete outputs from the Arduino.
+
+The first US Solid valve we got were over-rotate when closing, with the result being slightly open when it was supposed to be closed.  I was unable to adjust the stop-points and the vendor sent me a replacement valve, which is working well so far.
+
+When I added the last I2C device, the RTC, I2C devices that had been working at 400 kbps, would only work at 100 kbps.  I found that all the pull-ups together brought the pull-up resistance on the SDA and SCL lines to about 1.2 kilo-ohms, which was too low for the I2C drivers in all the devices.  I used diagonal cutters to cut out the 4.7 k-ohm resistors on the SerLCD device and that cured the problem.
+
+
+
+
+
 
