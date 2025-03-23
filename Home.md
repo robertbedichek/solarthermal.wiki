@@ -36,6 +36,21 @@ We did not re-install the floor-heating heat exchanger, but did install a new st
 7. 1/2" PEX-A tubing
 8. Vigorous Stainless Steel Tubing Coil, 1/2" x 25Ft 304 Stainless Steel Tubing
 9. EFIELD Poly PPSU Pex-A Expansion Fitting 1 Inch x 1 Inch 90 Degree Elbow For Pex A Tubing/Pipe Only, ASTM F1960
+10. XFITTING 1/2" Pex A x 1/2" Male Elbow, F1960 Expansion MNPT Elbow
+11. Four sample keys from Adafruit
+12. Stainless steel hose clamps
+13. 1" vinyl tubing
+14. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
+15. Pipe insulate 1/2" ID
+16. Vega Bond V600 Closed Cell Spray Foam Insulation Kit. 2 Part Foam Sealant 600BF,White
+
+## Resources
+
+1. Amazon for ordering most components
+2. Local hardware store for some plumbing fittings, supplies, and tools
+3. ChatGPT to help me debug problems, explain APIs, write code
+4. Arduino support to report problems with the Arduino IDE on my M3 Mac mini (they were super helpful when ChatGPT was not)
+
 
 ## Problems
 
@@ -52,6 +67,11 @@ The first time I glued a PVC T fitting into the 1" vinyl tube that carries water
 I tried various methods to clean the tank.  I wish that I had gotten a good face mask from the start.  I used angle grinders with grinding disks, but better was using a wire brush head on the angle grinder.  I tried sand blasting, but that was ineffective.  If I had had a commercial high volume sand blaster, it probably would have worked well, but that was far beyond what I had access to.  The grinding and polishing of the old tank took a long time and was difficult work.
 
 If I had to do it again, I would not have tried to weld in replacement sections.  In the end, the epoxy worked well and there were far too many leaks to fix via welding.  And even if I could have welded all the leaks shut, the tank still needed a coat of epoxy to stop future leaks as the metal had been permanently damaged from over heating when the tank was built.
+
+I ordered LM35 temperature sensors from Bridgold and they were counterfeit.  I should have checked their customer happiness, half of their customers reported the same thing.
+
+The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switch to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately. 
+
 
 
 
