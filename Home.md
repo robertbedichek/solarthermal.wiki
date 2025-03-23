@@ -17,6 +17,22 @@ The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors 
 
 Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The I2C pull-up resisters on the LCD display, along with all the other pull-ups, proved too much, so those were removed.  The relay board has four relays, three of which are used.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay installed in the spa's controller that allows the spa to power its electric heater.  It does this by interrupting or passing through the 12VDC from the spa's controller to the heavy-current relay in the spa that controls 240VAC power to the spa's electric heater.  Thus, the changes to the spa were all in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
 
+## Solar-Thermal Controller Pictures
+
+This image shows the solar-thermal controller.  The display indicates:
+
+1. The time of day
+2. The valve is 5 seconds into a manual open operation
+3. The mode is diagnostic-heat-exchanger-valve
+4. The tank is 118F, Panel 148F, and the spa is 104F
+5. The recirculation pump is off (denoted by a minus sign)
+6. The solar pump is on (denoted by a plus sign)
+7. The spa's electric heater is not enabled
+8. The spa is calling for heat
+
+The red LED on the upper left is part of the opto-isolator for the "calling for heat" signal. The blue CAT5 on the left connects this controller to the modifications in the spa's controller (see image of the spa).  The black dongle on the right of the frame connects a pair of long-distance USB transceivers to allow me to debug and monitor this controller from a Mac mini in another part of my home (where it is safe from water splashes, spiders, etc.).
+
+![](https://github.com/user-attachments/assets/570b2c90-aab1-4158-b577-85fc7940a3a2)
 ## Spa Pictures
 
 This image shows:
