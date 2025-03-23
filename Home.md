@@ -19,8 +19,17 @@ Via the I2C interface, using the Qwiic connector system, the controller talks to
 
 ## Spa Pictures
 
+This image shows:
 
-![Modified Spa Controller](https://share.icloud.com/photos/049Q-8n_K41DlWWtB3u_B4Y3g)
+1. The spa's recirculation pump (to the right of the blue US Solid valve)
+2. The PVC T fitting added to the spa's vinyl tubing, reinforced with 1/2" PVC pipe zip-tied to the tubing
+3. Foam tape wrapped around the fitting and the tubing, to keep the LM35 temperature sensor as close to spa water temperature as possible
+4. The US Solid motorized valve that allows some of the water from the output of the recirculation pump to travel through the heat exchanger in the thermal mass.
+5. The two CAT5 cables that go between the spa and the solar-thermal controller.
+    a. The blue CAT5 terminates inside of the spa controller's box and carries the "calling for heat" signal from spa to solar-thermal controller and the "electric heater enable" signal from the solar-thermal controller to the spa
+    b. The grey CAT5 terminates in the upper left side of the frame and has three wires for the LM35 (ground, +5VDC, and signal) and five for the US Solid valve (two for the valve motor, three for the position sensing)
+
+![Modified Spa Controller](https://github.com/user-attachments/assets/94461d7f-8ac5-41f6-bdd3-a655b6ea0faa)
 
 ## History
 
