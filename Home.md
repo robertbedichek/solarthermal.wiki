@@ -73,6 +73,10 @@ We did not re-install the floor-heating heat exchanger, but did install a new st
 14. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
 15. Pipe insulate 1/2" ID
 16. Vega Bond V600 Closed Cell Spray Foam Insulation Kit. 2 Part Foam Sealant 600BF,White
+17. 12 Positions 600V 15A Dual Row Screw Terminals Strip + 16Pcs Pre-Insulated Barrier Strips
+18. Three electrolytic capacitors (to de-noise the temperature sensors)
+19. DPDT Signal Relay Module, 12Vdc, RY12W-K Relay (zip-tied inside of the spa's controller, to allow the solar-thermal controller to enable and disable the spa's electric heater
+20. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
 
 ## Resources
 
