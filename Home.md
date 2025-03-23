@@ -32,6 +32,10 @@ We did not re-install the floor-heating heat exchanger, but did install a new st
 3. SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
 4. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
 5. Adafruit DS3231 Precision RTC Breakout
+6. U.S. Solid Motorized Ball Valve- 1/2" Stainless Steel Electrical Ball Valve with Full Port, 9-24V DC and 5 Wire Setup
+7. 1/2" PEX-A tubing
+8. Vigorous Stainless Steel Tubing Coil, 1/2" x 25Ft 304 Stainless Steel Tubing
+9. EFIELD Poly PPSU Pex-A Expansion Fitting 1 Inch x 1 Inch 90 Degree Elbow For Pex A Tubing/Pipe Only, ASTM F1960
 
 ## Problems
 
@@ -42,6 +46,13 @@ The Sparkfun 4-SSR board, now discontinued, was also unreliable.  We wound up ju
 The first US Solid valve we got were over-rotate when closing, with the result being slightly open when it was supposed to be closed.  I was unable to adjust the stop-points and the vendor sent me a replacement valve, which is working well so far.
 
 When I added the last I2C device, the RTC, I2C devices that had been working at 400 kbps, would only work at 100 kbps.  I found that all the pull-ups together brought the pull-up resistance on the SDA and SCL lines to about 1.2 kilo-ohms, which was too low for the I2C drivers in all the devices.  I used diagonal cutters to cut out the 4.7 k-ohm resistors on the SerLCD device and that cured the problem.
+
+The first time I glued a PVC T fitting into the 1" vinyl tube that carries water from the spa recirculating pump to the spa's electric heater, it leaked.  When I redid it, I used a different cement, I zip-tied a 1/2" PVC pipe to both sides of the fitting to reduce flexing loads on the new fitting, I let it cure for a day, and I added a second sealant for good measure.  
+
+I tried various methods to clean the tank.  I wish that I had gotten a good face mask from the start.  I used angle grinders with grinding disks, but better was using a wire brush head on the angle grinder.  I tried sand blasting, but that was ineffective.  If I had had a commercial high volume sand blaster, it probably would have worked well, but that was far beyond what I had access to.  The grinding and polishing of the old tank took a long time and was difficult work.
+
+If I had to do it again, I would not have tried to weld in replacement sections.  In the end, the epoxy worked well and there were far too many leaks to fix via welding.  And even if I could have welded all the leaks shut, the tank still needed a coat of epoxy to stop future leaks as the metal had been permanently damaged from over heating when the tank was built.
+
 
 
 
