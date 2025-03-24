@@ -142,6 +142,10 @@ This shows the Takagi water heater, the vertical pipes taking the thermal mass w
 
 ![Tank with water lines to roof panels connected](https://github.com/user-attachments/assets/36a97e13-1cae-4a5d-9ef2-2f8a84a44f10)
 
+This shows the tank temperature sensor (grey patch in the middle of the frame with a wire leading from it), the domestic hot water input and output to its heat exchanger, the tank fill plumbing that takes water from the input to the heat exchanger, a sight gauge made from 1/2" vinyl tubing, an overflow drain line (1/2" PEX-A), and the solar pump (a red Grundfos multi-speed pump), and a pressure-relief valve.  The pressure-relief valve is only needed if both the heat exchanger ball valves are closed and the tank heats up -- which would be "operator error". However, with this valve, I don't need to have any warnings or worry about not closing both of these valves at the same time, with water in the lines, etc.
+
+https://github.com/user-attachments/assets/d4833e7b-d43a-4a73-9269-407808cea71a
+
 
 
 
