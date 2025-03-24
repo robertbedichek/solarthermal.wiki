@@ -136,6 +136,8 @@ The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent
 
 ![Tank without heat exchangers, before epoxy](https://github.com/user-attachments/assets/b7a09a4e-818c-41c3-a533-83fbdbb54efa)
 
+![Tank after refinishing, before insulation](https://github.com/user-attachments/assets/3649a3bb-68cb-46c1-bffb-9e1ace458295)
+
 
 
 
