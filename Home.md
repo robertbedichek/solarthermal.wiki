@@ -138,6 +138,10 @@ The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent
 
 ![Tank after refinishing, before insulation](https://github.com/user-attachments/assets/3649a3bb-68cb-46c1-bffb-9e1ace458295)
 
+This shows the Takagi water heater, the vertical pipes taking the thermal mass water to and from the roof panels, and the domestic hot water heat exchanger partially connected.  The three ball valves to the left of the Takagi are in "bypass" mode, so that my home had hot water during this project.  Underneath the Takagi is a mixing valve that can optionally mix cold water in case the thermal mass is so hot that it would other present a scalding risk.
+
+![Tank with water lines to roof panels connected](https://github.com/user-attachments/assets/36a97e13-1cae-4a5d-9ef2-2f8a84a44f10)
+
 
 
 
