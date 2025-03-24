@@ -3,17 +3,17 @@
 
 ## Overview
 
-This project is composed of code, control logic that run the code, pumps, and plumbing.  The purpose is to use sunlight to heat water for human benefit.  At the center of the system is an insulated water tank, which serves as a thermal mass, with two heat exchangers.  The tank measures four feet on a side and holds about 4,000 pounds of water. A water pump, called the "solar pump" in the code, pushes water up to copper solar panels that are mounted on a south-facing roof.  There are temperature sensors in one of the panels, on the side of the tank, and in the spa.  When the code senses that the panels are warm enough, it turns on the solar pump, which causes the thermal mass to warm.
+This project is composed of code, control logic that run the code, pumps, and plumbing.  The purpose of the system is to use the sun to heat water.  At the center of the system is an insulated water tank, which serves as a thermal mass, with two heat exchangers.  The tank measures four feet on a side and holds about 4,000 pounds of water. A water pump, called the "solar pump" in the code, pushes water up to copper solar panels that are mounted on a south-facing roof.  There are temperature sensors in one of the panels, on the side of the tank, and in the spa.  When the code senses that the panels are warm enough, it turns on the solar pump, which causes the thermal mass to warm.
 
-The two heat exchangers are immersed in this thermal mass water.  One heat exchanger is made from 1" copper tubing and carries domestic water that is heated by passing through this heat exchanger.  The heated water then passes through a Takagi natural-gas fired flash heater before it is distributed for use.  If the thermal mass is warm enough that it alone can heat the domestic hot water sufficiently, it turns off the Takagi.  Otherwise, the Takagi provides whatever increase in heating is needed. By heating the water before it passes through the Takagi, the Takagi will consume less natural gas.
+The two heat exchangers are immersed in this thermal mass water.  One heat exchanger is made from 1" copper tubing and carries domestic water that is heated by passing through this heat exchanger.  The heated water then passes through a Takagi natural-gas fired flash heater before it is distributed for use in our home.  If the thermal mass is warm enough that it alone can heat the domestic hot water sufficiently, the controller turns off the Takagi.  Otherwise, the Takagi provides whatever increase in heating is needed. By heating the water before it passes through the Takagi, the Takagi will consume less natural gas.  I expect that from mid March through mid October, the Takagi will be off 99% of the time.
 
-The other heat exchanger that is immersed in the solar mass water is made from 1/2" stainless steel tubing and carries water from a nearby spa.  A valve added to the spa allows spa water to travel through the heat exchanger.  When the code detects that the spa is warm enough that it can be heated solely with the thermal mass, it disables the spa's own electric heater.  When the code senses that the spa is trying to turn on its own heater, i.e., that is is "calling for heat", it opens the valve, which allows the spa water to pass through the heat exchanger and thus return to the spa several degrees warmer.
+The other heat exchanger that is immersed in the solar mass water is made from 1/2" stainless steel tubing and carries water from our spa.  A valve I added to the spa allows spa water to travel through this heat exchanger.  When the code detects that the spa is warm enough that it can be heated solely with the thermal mass, it disables the spa's own electric heater.  When the code senses that the spa is trying to turn on its own heater, i.e., that is is "calling for heat", the controller opens the valve, which allows the spa water to pass through the heat exchanger (and return to the spa several degrees warmer).
 
 The system also controls a recirculation pump that pushes water through the hot water pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.
 
 ## Picture of Spa and Tank
 
-This shows the spa, a Hotsprings Vanguard, in the foreground, the thermal mass after the first application of closed-cell spray-foam insulation, and the 1/2" PEX lines from the thermal mass's heat exchanger for the Spa.  This picture shows a test where a small DC pump took water from the spa, pumped it through the heat exchanger, and returned it to the spa.  This PEX lines were subsequently insulated and routed underneath the Epe decking between the spa and home.  I replaced the small pump with a valve as the spa's own recirculation pump created sufficient pressure to push the water through the heat exchanger.  And this pump would push water through the small DC pump even when it was unpowered, so the system needed a valve in any case.
+This shows the spa, a Hotsprings Vanguard, in the foreground, the thermal mass after the first application of closed-cell spray-foam insulation, and the 1/2" PEX lines from the thermal mass's heat exchanger for the Spa.  This picture shows a test where a small DC pump took water from the spa, pumped it through the heat exchanger, and returned it to the spa.  This PEX lines were subsequently insulated and routed underneath the Epe decking between the spa and home.  I replaced the small pump with a valve as the spa's own recirculation pump created sufficient pressure to push the water through the heat exchanger.  This pump would push water through the small DC pump even when it was unpowered, so the system needed a valve in any case.
 
 At the top of the frame, the thermal solar panels are visible.
 
@@ -21,9 +21,9 @@ At the top of the frame, the thermal solar panels are visible.
 
 ## The Controller
 
-The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first three analog inputs of the Arduino measure voltages from LM36 and LM337 temperature sensors.  The tank and spa sensors are LM36s and the panel is an LM337.  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) that in turn control the solar pump, the recirculation pump, and the Takagi (all 120VAC devices).
+The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first three analog inputs of the Arduino measure voltages from LM36 and LM337 temperature sensors.  The tank and spa sensors are LM36s and the panel is an LM337.  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) those in turn control 120VAC power to the solar pump, the recirculation pump, and the Takagi water heater.
 
-Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The relay board has four relays, three of which are used in this design.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay I added to the spa's controller that allows the spa to power its electric heater.  It does this by gating the 12VDC from the spa's controller to the spa's heavy-current relay that controls the 240VAC power to the spa's electric heater.  Thus, the changes to the spa were only in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
+Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20 characters) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The relay board has four relays, three of which are used in this design.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay I added to the spa's controller that allows the spa to power its electric heater.  It does this by gating the 12VDC from the spa's controller to the spa's heavy-current relay that controls the 240VAC power to the spa's electric heater.  Thus, the changes to the spa were only in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
 
 ## Solar-Thermal Controller Pictures
 
@@ -38,7 +38,7 @@ This image shows the solar-thermal controller.  The display indicates:
 7. The spa's electric heater is not enabled
 8. The spa is calling for heat
 
-The red LED on the upper left is part of the opto-isolator for the "calling for heat" signal. The blue CAT5 on the left connects this controller to the modifications in the spa's controller (see image of the spa).  The black dongle on the right of the frame connects a pair of long-distance USB transceivers to allow me to debug and monitor this controller from a Mac mini in another part of my home more suited to housing sensitive electronics.
+The red LED on the upper left is part of the opto-isolator for the "calling for heat" signal. I used an opto-isolator to ensure that the grounds of the controller and the spa were not shared and could be at different potentials.  The blue CAT5 on the left connects this controller to the modifications in the spa's controller (see image of the spa).  The black dongle on the right of the frame connects a pair of long-distance USB transceivers to allow me to debug and monitor this controller from a Mac mini in another part of my home more suited to housing sensitive electronics.
 
 ![](https://github.com/user-attachments/assets/570b2c90-aab1-4158-b577-85fc7940a3a2)
 ## Spa Pictures
@@ -74,39 +74,32 @@ Controller:
 1. SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
 2. SparkFun Qwiic Quad Relay
 3. SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
-3.5 SparkFun Qwiic Quad Solid State Relay Kit (discontinued by Sparkfun)
+4. SparkFun Qwiic Quad Solid State Relay Kit (discontinued by Sparkfun)
 5. Adafruit DS3231 Precision RTC Breakout
-14. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
-11. Four sample keys from Adafruit
-20. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
-
-17. 12 Positions 600V 15A Dual Row Screw Terminals Strip + 16Pcs Pre-Insulated Barrier Strips
-18. Three electrolytic capacitors (to de-noise the temperature sensors)
+6. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
+7. Four sample keys from Adafruit
+8. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
+9. 12 Positions 600V 15A Dual Row Screw Terminals Strip + 16Pcs Pre-Insulated Barrier Strips
+10. Three electrolytic capacitors (to de-noise the temperature sensors)
+11. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
 
 Modifications to the spa:
 
-4. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
-6. U.S. Solid Motorized Ball Valve- 1/2" Stainless Steel Electrical Ball Valve with Full Port, 9-24V DC and 5 Wire Setup
-19. DPDT Signal Relay Module, 12Vdc, RY12W-K Relay (zip-tied inside of the spa's controller, to allow the solar-thermal controller to enable and disable the spa's electric heater
-7. 1/2" PEX-A tubing
+1. U.S. Solid Motorized Ball Valve- 1/2" Stainless Steel Electrical Ball Valve with Full Port, 9-24V DC and 5 Wire Setup
+2. DPDT Signal Relay Module, 12Vdc, RY12W-K Relay (zip-tied inside of the spa's controller, to allow the solar-thermal controller to enable and disable the spa's electric heater
+3. 1/2" PEX-A tubing
+4. Stainless steel hose clamps ([Hose Clamp- Qibaok 120 PCS Stainless Steel Hose Clamps Assortment Kit 1/4''–1-1/2'' Worm Gear Clamps for Fuel Line, Plumbing, Automotive, Mechanical Applications, Pipe, Tube, Radiator, Garden](https://www.amazon.com/dp/B0C24M2PJJ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1)
+5. 1" vinyl tubing (from ACE Hardware)
 
-12. Stainless steel hose clamps ([Hose Clamp- Qibaok 120 PCS Stainless Steel Hose Clamps Assortment Kit 1/4''–1-1/2'' Worm Gear Clamps for Fuel Line, Plumbing, Automotive, Mechanical Applications, Pipe, Tube, Radiator, Garden](https://www.amazon.com/dp/B0C24M2PJJ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1)
+Spa heat exchanger, tank materials, and plumbing to the spa:
 
-13. 1" vinyl tubing (from ACE Hardware)
-
-Spa heat exchanger and plumbing to the spa itself:
-
-8. Vigorous Stainless Steel Tubing Coil, 1/2" x 25Ft 304 Stainless Steel Tubing
-9. EFIELD Poly PPSU Pex-A Expansion Fitting 1 Inch x 1 Inch 90 Degree Elbow For Pex A Tubing/Pipe Only, ASTM F1960
-10. XFITTING 1/2" Pex A x 1/2" Male Elbow, F1960 Expansion MNPT Elbow
-
-
-15. Pipe insulate 1/2" ID
-16. Vega Bond V600 Closed Cell Spray Foam Insulation Kit. 2 Part Foam Sealant 600BF,White
-
-
-21. MAX BOND THIXOTROPIC from POLYMER COMPOSITES, INC
-22. Structural epoxy from POLYMER COMPOSITES, INC
+1. Vigorous Stainless Steel Tubing Coil, 1/2" x 25Ft 304 Stainless Steel Tubing
+2. EFIELD Poly PPSU Pex-A Expansion Fitting 1 Inch x 1 Inch 90 Degree Elbow For Pex A Tubing/Pipe Only, ASTM F1960
+3. XFITTING 1/2" Pex A x 1/2" Male Elbow, F1960 Expansion MNPT Elbow
+4. Pipe insulate 1/2" ID
+5. Vega Bond V600 Closed Cell Spray Foam Insulation Kit. 2 Part Foam Sealant 600BF,White
+6. MAX BOND THIXOTROPIC from POLYMER COMPOSITES, INC
+7. Structural epoxy from POLYMER COMPOSITES, INC
 
 ## Resources
 
@@ -129,13 +122,15 @@ When I added the last I2C device, the RTC, I2C devices that had been working at 
 
 The first time I glued a PVC T fitting into the 1" vinyl tube that carries water from the spa recirculating pump to the spa's electric heater, it leaked.  When I redid it, I used a different cement, I zip-tied a 1/2" PVC pipe to both sides of the fitting to reduce flexing loads on the new fitting, I let it cure for a day, and I added a second sealant for good measure.  
 
-I tried various methods to clean the tank.  I wish that I had gotten a good face mask from the start.  I used angle grinders with grinding disks, but better was using a wire brush head on the angle grinder.  I tried sand blasting, but that was ineffective.  If I had had a commercial high volume sand blaster, it probably would have worked well, but that was far beyond what I had access to.  The grinding and polishing of the old tank took a long time and was difficult work.
+I tried various methods to clean the tank.  I wish that I had gotten a good mask to avoid inhaling particulates from the start.  I used angle grinders with grinding disks, but better was using a wire brush head on the angle grinder.  I tried sand blasting, but that was ineffective.  If I had had a commercial high volume sand blaster, it probably would have worked well, but that was far beyond what I had access to.  The grinding and polishing of the old tank took a long time and was difficult work.
 
 If I had to do it again, I would not have tried to weld in replacement sections.  In the end, the epoxy worked well and there were far too many leaks to fix via welding.  And even if I could have welded all the leaks shut, the tank still needed a coat of epoxy to stop future leaks as the metal had been permanently damaged from over heating when the tank was built.
 
+The first epoxy I used was HTE (high temperature epoxy), but this was not a good choice.  Any of the epoxies would be able to take the 170F maximum water temperature.  I applied a number of coats of epoxy with sanding, polishing, and cleaning between coats.
+
 I ordered LM35 temperature sensors from Bridgold and they were counterfeit.  I should have checked their customer happiness, half of their customers reported the same thing.
 
-The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switch to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately. 
+The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switched to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately. 
 
 
 
