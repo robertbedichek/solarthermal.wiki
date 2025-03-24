@@ -11,6 +11,14 @@ The other heat exchanger that is immersed in the solar mass water is made from 1
 
 The system also controls a recirculation pump that pushes water through the hot water pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.
 
+## Picture of Spa and Tank
+
+This shows the spa, a Hotsprings Vanguard, in the foreground, the thermal mass after the first application of closed-cell spray-foam insulation, and the 1/2" PEX lines from the thermal mass's heat exchanger for the Spa.  This picture shows a test where a small DC pump took water from the spa, pumped it through the heat exchanger, and returned it to the spa.  This PEX lines were subsequently insulated and routed underneath the Epe decking between the spa and home.  I replaced the small pump with a valve as the spa's own recirculation pump created sufficient pressure to push the water through the heat exchanger.  And this pump would push water through the small DC pump even when it was unpowered, so the system needed a valve in any case.
+
+At the top of the frame, the thermal solar panels are visible.
+
+![Spa and thermal mass](https://github.com/user-attachments/assets/d4833e7b-d43a-4a73-9269-407808cea71a)
+
 ## The Controller
 
 The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first three analog inputs of the Arduino measure voltages from LM36 and LM337 temperature sensors.  The tank and spa sensors are LM36s and the panel is an LM337.  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) that in turn control the solar pump, the recirculation pump, and the Takagi (all 120VAC devices).
