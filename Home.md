@@ -23,7 +23,7 @@ At the top of the frame, the thermal solar panels are visible.
 
 The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first three analog inputs of the Arduino measure voltages from LM36 and LM337 temperature sensors.  The tank and spa sensors are LM36s and the panel is an LM337.  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) that in turn control the solar pump, the recirculation pump, and the Takagi (all 120VAC devices).
 
-Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The I2C pull-up resisters on the LCD display, along with all the other pull-ups, proved too much, so I removed the LCD's I2C pullup resistors.  The relay board has four relays, three of which are used.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay installed in the spa's controller that allows the spa to power its electric heater.  It does this by interrupting or passing through the 12VDC from the spa's controller to the heavy-current relay in the spa that controls 240VAC power to the spa's electric heater.  Thus, the changes to the spa were all in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
+Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The relay board has four relays, three of which are used in this design.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay I added to the spa's controller that allows the spa to power its electric heater.  It does this by gating the 12VDC from the spa's controller to the spa's heavy-current relay that controls the 240VAC power to the spa's electric heater.  Thus, the changes to the spa were only in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
 
 ## Solar-Thermal Controller Pictures
 
@@ -38,7 +38,7 @@ This image shows the solar-thermal controller.  The display indicates:
 7. The spa's electric heater is not enabled
 8. The spa is calling for heat
 
-The red LED on the upper left is part of the opto-isolator for the "calling for heat" signal. The blue CAT5 on the left connects this controller to the modifications in the spa's controller (see image of the spa).  The black dongle on the right of the frame connects a pair of long-distance USB transceivers to allow me to debug and monitor this controller from a Mac mini in another part of my home (where it is safe from water splashes, spiders, etc.).
+The red LED on the upper left is part of the opto-isolator for the "calling for heat" signal. The blue CAT5 on the left connects this controller to the modifications in the spa's controller (see image of the spa).  The black dongle on the right of the frame connects a pair of long-distance USB transceivers to allow me to debug and monitor this controller from a Mac mini in another part of my home more suited to housing sensitive electronics.
 
 ![](https://github.com/user-attachments/assets/570b2c90-aab1-4158-b577-85fc7940a3a2)
 ## Spa Pictures
@@ -57,11 +57,15 @@ This image shows:
 
 ## History
 
-I built the system in 2009 with four solar-thermal panels that were being sold for scrap metal.  Initially, there was no thermal mass and the panels just heated pool water.  After the pool (17,000 gallons) reached 98F one July evening, I sought to take better advantage of the surplus solar-thermal power.  A test system using a horse trough from a feed supply store as a thermal mass had a positive result.  I found two 4'x8' sheets of 11 gauge stainless steel that were surplus and had a firm bend the pieces in half, weld them together, and weld an additional 4'x4' side to make an open box.  This firm also welded six threaded 1" stainless steel bungs.  Four of these pass-through bungs were for heat exchangers, one for the drain, and one for the water return (from the panels).  The tank drain bung feeds a maintenance drain as well as the solar pump inlet.  One of the heat exchangers was for the domestic hot water and one was for floor hydronic heating.  The floor heating did not work well as the time of the year when it is needed the most was also when there was little spare thermal energy.  For 15 years, the system produced domestic hot water.  In late 2024 I constructed a better roof for the thermal mass and before installing it, I checked for leaks in the tank.
+I built the system in 2009 with four solar-thermal panels that were being sold for scrap metal.  Initially, there was no thermal mass and the panels just heated pool water.  After the pool (17,000 gallons) reached 98F one July evening, I sought to take better advantage of the surplus solar-thermal power.  A test system using a horse trough from a feed supply store as a thermal mass had a positive result.  I found two 4'x8' sheets of 11 gauge stainless steel that were surplus and had a firm bend the pieces in half, weld them together, and weld an additional 4'x4' side to make an open box.  This firm also welded six threaded 1" stainless steel bungs.  Four of these pass-through bungs were for heat exchangers, one for the drain, and one for the water return (from the panels).  The tank drain bung feeds a maintenance drain as well as the solar pump inlet.  One of the heat exchangers was for the domestic hot water and one was for floor hydronic heating.  The floor heating did not work well as the time of the year when it is needed the most was also when there was little spare thermal energy.  For 15 years, the system produced domestic hot water.  
 
-It turned out that the tank had many leaks.  These were the result of the stick welding used by the firm that fabricated the tank.  This welding was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water that the tank holds, caused many seeps, or slow leaks.  In late 2024, I removed the insulation and heat exchangers and refinished the tank.  I welded new sections in some places, but there were too many leaks to fix that way.  I turned to using epoxy and had to go through several different types of epoxy and several passes of application.
+The system also has a pair of motorized three-way valves that allow the solar panels to take water from either the thermal mass or from our pool and to return the heated water to either the thermal mass or the pool.  Naturally, a key design goal was to ensure that the valves stayed in sync and would only return water to the pool when the source was the pool and to return water to the thermal mass when the source was the thermal mass.  There is also a three way valve near the pool pump that either sends the pumped and filtered pool water back to the pool (normal operation) or diverts the flow to send the water to the solar panels. The algorithm to control all of this ran on a Mac mini and was coded in Python.  I used Phidgets USB relay boxes, which were highly problematic in their interactions with the Mac mini.  However, the system worked for a number of years.  In designing the system I describe here, I wanted to get away from having a complex computer control things in my home.  I still have a Mac mini, but it only is used for development and for gathering and forwarding telemetry.  Once I see this new system work well, I may extend it to control the roof three-way valves and the diverter valve near the pool pumps.
 
-We did not re-install the floor-heating heat exchanger, but did install a new stainless steel tube to form a heat exchanger for the spa.  We placed that heat exchanger's ports at the top of the tank on the side closest to the spa.  By being on the top, they are just above the water line so that if the connections leak, it won't matter.  
+In late 2024 I constructed a better roof for the thermal mass and before installing it, I checked for leaks in the tank.
+
+The tank had many leaks.  I believe that these were the result of the stick welding used by the firm that fabricated the tank.  This welding was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water that the tank holds, caused many seeps, or slow leaks.  In late 2024, I removed the insulation and heat exchangers and refinished the tank.  I welded new sections in some places, but there were too many leaks to fix that way.  I turned to using epoxy and had to go through several different types of epoxy and several passes of application.  The epoxy should protect the (damaged) stainless steel from further corrosion.  In addition, I installed an active (i.e., powered) cathodic protection device and added an anti-corrosion additive to the thermal mass water.
+
+I did not re-install the floor-heating heat exchanger, but did install a new stainless steel tube to form a heat exchanger for the spa.  I placed that heat exchanger's ports at the top of the tank on the side closest to the spa.  By being on the top, they are just above the water line so that if there is a leak between the inside of the tank and the outside, where these water lines go through the tank, it won't matter because the tank water level will be slightly lower than where these penetrations are.
 
 ## Parts List
 
@@ -106,19 +110,20 @@ Spa heat exchanger and plumbing to the spa itself:
 
 ## Resources
 
+0. Chemists at Polymer Composite Inc were incredibly helpful
 1. Amazon for ordering most components
 2. Local hardware store for some plumbing fittings, supplies, and tools
-3. ChatGPT to help me debug problems, explain APIs, write code
-4. Arduino support to report problems with the Arduino IDE on my M3 Mac mini (they were super helpful when ChatGPT was not)
+3. ChatGPT to help me debug problems, explain APIs, write code.  This makes embedded development much more efficient and fun, but it isn't perfect, so beware of it giving super detailed advice that seems amazing .. but can lead to some wasted hours.
+4. Arduino support to report problems with the Arduino IDE on my M3 Mac mini (they were super helpful)
 
 
 ## Problems
 
-The Sparkfun 4-relay board proved to have an unreliable 5VDC power supply.  We went through several of these before giving up and installing an external 12V-to-5VDC buck converter to generate reliable 5VDC for this relay board and other things.
+The Sparkfun 4-relay board proved to have an unreliable 5VDC power supply.  I went through several of these before giving up and installing an external 12V-to-5VDC buck converter to generate reliable 5VDC for this relay board and other things. I do not believe I was abusing the relay board's power supply or anything else about it.  
 
-The Sparkfun 4-SSR board, now discontinued, was also unreliable.  We wound up just using it for its SSRs and its ability to hold them mechanically.  We control the SSRs directly from discrete outputs from the Arduino.
+The Sparkfun 4-SSR board, now discontinued, was also unreliable.  I wound up just using it for its SSRs and its ability to hold them mechanically.  The controller powers the SSR low voltage control inputs directly from discrete Arduino outputs.
 
-The first US Solid valve we got were over-rotate when closing, with the result being slightly open when it was supposed to be closed.  I was unable to adjust the stop-points and the vendor sent me a replacement valve, which is working well so far.
+The first US Solid valve I got over-rotated when closing, with the result being slightly open when it was supposed to be closed.  I was unable to adjust the stop-points and the vendor sent me a replacement valve, which is working well so far.
 
 When I added the last I2C device, the RTC, I2C devices that had been working at 400 kbps, would only work at 100 kbps.  I found that all the pull-ups together brought the pull-up resistance on the SDA and SCL lines to about 1.2 kilo-ohms, which was too low for the I2C drivers in all the devices.  I used diagonal cutters to cut out the 4.7 k-ohm resistors on the SerLCD device and that cured the problem.
 
@@ -131,10 +136,6 @@ If I had to do it again, I would not have tried to weld in replacement sections.
 I ordered LM35 temperature sensors from Bridgold and they were counterfeit.  I should have checked their customer happiness, half of their customers reported the same thing.
 
 The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switch to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately. 
-
-
-
-
 
 
 
