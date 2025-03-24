@@ -132,6 +132,10 @@ I ordered LM35 temperature sensors from Bridgold and they were counterfeit.  I s
 
 The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switched to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately. 
 
+## Tank Refinishing
+
+![Tank without heat exchangers, before epoxy](https://github.com/user-attachments/assets/b7a09a4e-818c-41c3-a533-83fbdbb54efa)
+
 
 
 
