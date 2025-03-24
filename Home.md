@@ -23,7 +23,7 @@ At the top of the frame, the thermal solar panels are visible.
 
 The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first three analog inputs of the Arduino measure voltages from LM36 and LM337 temperature sensors.  The tank and spa sensors are LM36s and the panel is an LM337.  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) that in turn control the solar pump, the recirculation pump, and the Takagi (all 120VAC devices).
 
-Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The I2C pull-up resisters on the LCD display, along with all the other pull-ups, proved too much, so those were removed.  The relay board has four relays, three of which are used.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay installed in the spa's controller that allows the spa to power its electric heater.  It does this by interrupting or passing through the 12VDC from the spa's controller to the heavy-current relay in the spa that controls 240VAC power to the spa's electric heater.  Thus, the changes to the spa were all in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
+Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The I2C pull-up resisters on the LCD display, along with all the other pull-ups, proved too much, so I removed the LCD's I2C pullup resistors.  The relay board has four relays, three of which are used.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay installed in the spa's controller that allows the spa to power its electric heater.  It does this by interrupting or passing through the 12VDC from the spa's controller to the heavy-current relay in the spa that controls 240VAC power to the spa's electric heater.  Thus, the changes to the spa were all in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
 
 ## Solar-Thermal Controller Pictures
 
@@ -57,34 +57,52 @@ This image shows:
 
 ## History
 
-The system was originally built in 2009 with four used solar-thermal panels that were being sold for scrap metal.  Initially, there was no thermal mass and the panels just heated pool water.  After the pool (17,000 gallons) reached 98F one July, we sought to take better advantage of the surplus solar-thermal power.  A test system using a horse trough from a feed supply store as a thermal mass had a positive result.  We found two 4'x8' sheets of 11 gauge stainless steel that were surplus and had a firm bend the pieces in half, weld them together, weld an additional 4'x4' side to make an open box.  This firm also welded six threaded 1" stainless steel bungs.  Four of these pass-through bungs were for heat exchangers, one for the drain, and one for the water return (from the panels).  The drain feeds a maintenance drain as well as the solar pump input.  One of the heat exchangers was for the domestic hot water and one was for floor hydronic heating.  The floor heating did not work out well as the time of the year when it is needed the most was also when there was little spare thermal energy.  For 15 years, the system produced domestic hot water.  In late 2024 we constructed a better roof for the thermal mass and before installing it, we checked for leaks in the tank.
+I built the system in 2009 with four solar-thermal panels that were being sold for scrap metal.  Initially, there was no thermal mass and the panels just heated pool water.  After the pool (17,000 gallons) reached 98F one July evening, I sought to take better advantage of the surplus solar-thermal power.  A test system using a horse trough from a feed supply store as a thermal mass had a positive result.  I found two 4'x8' sheets of 11 gauge stainless steel that were surplus and had a firm bend the pieces in half, weld them together, and weld an additional 4'x4' side to make an open box.  This firm also welded six threaded 1" stainless steel bungs.  Four of these pass-through bungs were for heat exchangers, one for the drain, and one for the water return (from the panels).  The tank drain bung feeds a maintenance drain as well as the solar pump inlet.  One of the heat exchangers was for the domestic hot water and one was for floor hydronic heating.  The floor heating did not work well as the time of the year when it is needed the most was also when there was little spare thermal energy.  For 15 years, the system produced domestic hot water.  In late 2024 I constructed a better roof for the thermal mass and before installing it, I checked for leaks in the tank.
 
-It turned out that the tank had many leaks.  These were the result of the stick welding that happened in 2009 that was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water the tank holds, resulted in many seeps, or slow leaks.  In late 2024, we removed the insulation and heat exchangers and refinished the tank.  We welded new sections in some places, but there were too many leaks to fix that way.  We turned to using epoxy and had to go through several different types of epoxy and several passes of application.
+It turned out that the tank had many leaks.  These were the result of the stick welding used by the firm that fabricated the tank.  This welding was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water that the tank holds, caused many seeps, or slow leaks.  In late 2024, I removed the insulation and heat exchangers and refinished the tank.  I welded new sections in some places, but there were too many leaks to fix that way.  I turned to using epoxy and had to go through several different types of epoxy and several passes of application.
 
 We did not re-install the floor-heating heat exchanger, but did install a new stainless steel tube to form a heat exchanger for the spa.  We placed that heat exchanger's ports at the top of the tank on the side closest to the spa.  By being on the top, they are just above the water line so that if the connections leak, it won't matter.  
 
 ## Parts List
 
+Controller:
+
 1. SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
 2. SparkFun Qwiic Quad Relay
 3. SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
-4. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
+3.5 SparkFun Qwiic Quad Solid State Relay Kit (discontinued by Sparkfun)
 5. Adafruit DS3231 Precision RTC Breakout
+14. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
+11. Four sample keys from Adafruit
+20. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
+
+17. 12 Positions 600V 15A Dual Row Screw Terminals Strip + 16Pcs Pre-Insulated Barrier Strips
+18. Three electrolytic capacitors (to de-noise the temperature sensors)
+
+Modifications to the spa:
+
+4. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
 6. U.S. Solid Motorized Ball Valve- 1/2" Stainless Steel Electrical Ball Valve with Full Port, 9-24V DC and 5 Wire Setup
+19. DPDT Signal Relay Module, 12Vdc, RY12W-K Relay (zip-tied inside of the spa's controller, to allow the solar-thermal controller to enable and disable the spa's electric heater
 7. 1/2" PEX-A tubing
+
+12. Stainless steel hose clamps ([Hose Clamp- Qibaok 120 PCS Stainless Steel Hose Clamps Assortment Kit 1/4''–1-1/2'' Worm Gear Clamps for Fuel Line, Plumbing, Automotive, Mechanical Applications, Pipe, Tube, Radiator, Garden](https://www.amazon.com/dp/B0C24M2PJJ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1)
+
+13. 1" vinyl tubing (from ACE Hardware)
+
+Spa heat exchanger and plumbing to the spa itself:
+
 8. Vigorous Stainless Steel Tubing Coil, 1/2" x 25Ft 304 Stainless Steel Tubing
 9. EFIELD Poly PPSU Pex-A Expansion Fitting 1 Inch x 1 Inch 90 Degree Elbow For Pex A Tubing/Pipe Only, ASTM F1960
 10. XFITTING 1/2" Pex A x 1/2" Male Elbow, F1960 Expansion MNPT Elbow
-11. Four sample keys from Adafruit
-12. Stainless steel hose clamps
-13. 1" vinyl tubing
-14. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
+
+
 15. Pipe insulate 1/2" ID
 16. Vega Bond V600 Closed Cell Spray Foam Insulation Kit. 2 Part Foam Sealant 600BF,White
-17. 12 Positions 600V 15A Dual Row Screw Terminals Strip + 16Pcs Pre-Insulated Barrier Strips
-18. Three electrolytic capacitors (to de-noise the temperature sensors)
-19. DPDT Signal Relay Module, 12Vdc, RY12W-K Relay (zip-tied inside of the spa's controller, to allow the solar-thermal controller to enable and disable the spa's electric heater
-20. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
+
+
+21. MAX BOND THIXOTROPIC from POLYMER COMPOSITES, INC
+22. Structural epoxy from POLYMER COMPOSITES, INC
 
 ## Resources
 
