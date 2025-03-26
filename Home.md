@@ -53,7 +53,13 @@ This image shows:
     a. The blue CAT5 terminates inside of the spa controller's box and carries the "calling for heat" signal from spa to solar-thermal controller and the "electric heater enable" signal from the solar-thermal controller to the spa
     b. The grey CAT5 terminates in the upper left side of the frame and has three wires for the LM35 (ground, +5VDC, and signal) and five for the US Solid valve (two for the valve motor, three for the position sensing)
 
-![Modified Spa Controller](https://github.com/user-attachments/assets/94461d7f-8ac5-41f6-bdd3-a655b6ea0faa)
+![Modified Spa Controller](https://github.com/user-attachments/assets/4e254e2f-1a94-48de-bf05-52f43dc06018)
+
+Here is the same modification, but tucked a plastic pouch and placed in the upper right where there is space and not components that are likely to get too hot.
+
+![Spa controller with modifications](https://github.com/user-attachments/assets/4e254e2f-1a94-48de-bf05-52f43dc06018)
+
+There is black plastic cover that protects the spa's controller and of course that is in place normally.  Caution to those who might want to modify their spa controllers in a similar way: be sure to shut off power to the spa before modifying it and, of course, you'll be voiding your warranty for the spa, or at least with any problems you might have with the controller.  I did not consult Hot Springs nor did I get any documentation to help me in this modification.  I just traced wires, read the ECB silkscreened labels, and measured voltages.
 
 ## History
 
