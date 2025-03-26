@@ -11,6 +11,28 @@ The other heat exchanger that is immersed in the solar mass water is made from 1
 
 The system also controls a recirculation pump that pushes water through the hot water pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.
 
+## Telemetry
+
+The controller emits lines of text through a USB serial connection to a Mac mini.  Here are a few sample lines with a header that is emitted periodically.
+
+
+***
+
+
+```Mar 26 15:07:25 2025 Oper  141  143   111    0     1     0    0    0    0    1    0    0
+Mar 26 15:07:33 2025 Oper  140  143   111    0     1     0    0    0    0    1    0    0
+# Mar 26 15:07:34 2025 solarthermal 14 8622 0 0 built: Mar 26 2025 12:41:31  
+# Date     Time Year Mode Tank Panel SpaT  SpaH Spump Rpump Taka Call Open Clsd Time Erro
+Mar 26 15:07:34 2025 Oper  141  143   111    0     1     0    0    0    0    1    0    0
+Mar 26 15:07:42 2025 Oper  140  143   111    0     1     0    0    0    0    1    0    0
+```
+***
+This shows the month, date, time, and year followed by the mode the controller is in.  Next are the temperatures in Fahrenheit  of the tank, one of the panels, and the spa.  There there are nine booleans: whether the spa's electric heater is enabled, whether the solar pump is on, whether the recirculation pump for domestic hot water is on, whether the Takagi is powered, whether the spa is calling for heat, whether the spa valve is open or closed, whether there's been a valve operation that timed out, and whether there is been some error in the way the valve API was called.
+
+This data is captured by the Python script "gobble_solarthermal.py" that runs on the Mac mini host (when I'm not connected via the Arduino IDE).  This script absorbs the emitted lines and writes them to a log file "solarthermal_log.txt".  Every 30 minutes, it runs gnuplot on the log file, which generates an PNG.  It then uses scp to copy this PNG to a server.  You can see the result here:
+
+[Telemetry from my home](https://bedichek.org/home)
+
 ## Picture of Spa and Tank
 
 This shows the spa, a Hotsprings Vanguard, in the foreground, the thermal mass after the first application of closed-cell spray-foam insulation, and the 1/2" PEX lines from the thermal mass's heat exchanger for the Spa.  This picture shows a test where a small DC pump took water from the spa, pumped it through the heat exchanger, and returned it to the spa.  This PEX lines were subsequently insulated and routed underneath the Epe decking between the spa and home.  I replaced the small pump with a valve as the spa's own recirculation pump created sufficient pressure to push the water through the heat exchanger.  This pump would push water through the small DC pump even when it was unpowered, so the system needed a valve in any case.
