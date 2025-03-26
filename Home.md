@@ -52,6 +52,9 @@ This image shows:
 5. The two CAT5 cables that go between the spa and the solar-thermal controller.
     a. The blue CAT5 terminates inside of the spa controller's box and carries the "calling for heat" signal from spa to solar-thermal controller and the "electric heater enable" signal from the solar-thermal controller to the spa
     b. The grey CAT5 terminates in the upper left side of the frame and has three wires for the LM35 (ground, +5VDC, and signal) and five for the US Solid valve (two for the valve motor, three for the position sensing)
+![Spa plumbing and electronics (front cover removed)](https://github.com/user-attachments/assets/1718bbb4-8a27-4b5e-90d1-048f64ce9321)
+
+This picture shows the tiny relay board that is powered by the solar-thermal controller (not the spa) and controls 12VDC power to the high-current relay in the upper left that feeds the electric heater.  When this relay is unpowered, the flow of current to the coils of this heater relay is interrupted and the spa's electric heater will not come on.  A pair of wires (the orange and orange/white pair in the  blue CAT5) from the solar-thermal controller drive this tiny relay board.  Another pair of wires (the blue and blue/white pair in the same blue CAT5) send to the solar-thermal controller 12VDC when the spa is calling for heat and 0V when it is not.  This pair terminates at the input of an onto-isolator in the solar-thermal controller.  The output of this onto-isolator goes to a digital input pin of the Arduino which is configured with a pull-up.  When the spa is calling for heat, this pin reads 0 (or "LOW" in the code, when it is not, it reads non-zero ("HIGH" in the code).
 
 ![Modified Spa Controller](https://github.com/user-attachments/assets/4e254e2f-1a94-48de-bf05-52f43dc06018)
 
@@ -136,7 +139,9 @@ The first epoxy I used was HTE (high temperature epoxy), but this was not a good
 
 I ordered LM35 temperature sensors from Bridgold and they were counterfeit.  I should have checked their customer happiness, half of their customers reported the same thing.
 
-The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switched to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately. 
+The OS upgrade of my Arudino host, an Intel-based Mac mini, bricked it.  I spent a lot of time trying to recover it.  I switched to buying a new M3 Mac mini and it took a long time to get the Arduino tools to run correctly on it.  The key step was that I needed to have Rosetta-2 installed and that is no longer installed by default.  ChatGPT had me trying a lot of exotic and tricky fixes that didn't work and never mentioned Rosetta-2.  However, when I filed a bug with Arduino, their auto-reply message suggested this and it fixed the problem immediately.
+
+My initial placement of the return water from the heat exchanger was in the filter box.  However, that meant that the valve would cycle frequently because the hot water quickly got through the filter, to the recirculation pump, and to the spa's temperature sensor.  Cycling frequently could reduce the lifespan of the valve and it means that one hears the valve cycle frequently while enjoying a soak.  I am experimenting with having the return water come out at the bottom of the spa. The spa's own heater returns water at the bottom of the spa.
 
 ## Tank Refinishing
 
