@@ -105,14 +105,13 @@ Controller:
 1. SparkFun RedBoard Plus - ATmega328P microcontroller with Optiboot (UNO) Bootloader - Qwiic Connect System
 2. SparkFun Qwiic Quad Relay
 3. SparkFun 20x4 SerLCD - RGB Backlight (Qwiic) - Black on Red/Green/Blue Display Communicate with Serial I2C
-4. SparkFun Qwiic Quad Solid State Relay Kit (discontinued by Sparkfun)
+4. SparkFun Qwiic Quad Solid State Relay Kit (discontinued by Sparkfun, I just use it to hold the SSRs)
 5. Adafruit DS3231 Precision RTC Breakout
 6. BOJACK TMP36 Temperature Sensors 3 Pin TMP36GZ High Precision Celsius Temperature Sensor (beware of counterfeit sensors from other vendors!)
 7. Four sample keys from Adafruit
 8. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
-9. 12 Positions 600V 15A Dual Row Screw Terminals Strip + 16Pcs Pre-Insulated Barrier Strips
-10. Three electrolytic capacitors (to de-noise the temperature sensors)
-11. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
+9. 12 Positions 600V 15A Dual Row Screw Terminals Strip + Pre-Insulated Barrier Strips
+10. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
 
 Modifications to the spa:
 
@@ -140,7 +139,7 @@ Spa heat exchanger, tank materials, and plumbing to the spa:
 3. ChatGPT to help me debug problems, explain APIs, write code.  This makes embedded development much more efficient and fun, but it isn't perfect, so beware of it giving super detailed advice that seems amazing .. but can lead to some wasted hours.
 4. Arduino support to report problems with the Arduino IDE on my M3 Mac mini (they were super helpful)
 
-## Pin assignments
+## Pin assignments (project documentation probably not of interest to others)
 
 Grey CAT5:
 
