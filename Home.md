@@ -15,6 +15,9 @@ This diagram shows the thermal mass, the pump that pushes the water that compris
 
 ![Thermal Mass + Solar Pump + Panels](https://github.com/user-attachments/assets/b67be9ec-b0fc-4acd-84d7-3c47ee1d3a05)
 
+This diagram shows the same thermal mass as above, but with the two heat exchangers, one for warming spa water and the other for heating domestic hot water.  In addition, it shows the recirculation pump that moves water through the hot water pipes to make hot water available quickly, and the Takagi natural-gas fired flash heater.
+
+![Thermal Mass with Heat Exchangers, recirculation pumps, and Takagi](https://github.com/user-attachments/assets/81079631-a0b7-40d1-ad89-b135121fef97)
 ## Telemetry
 
 The controller emits lines of text through a USB serial connection to a Mac mini.  Here are a few sample lines with a header that is emitted periodically.
