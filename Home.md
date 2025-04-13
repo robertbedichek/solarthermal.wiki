@@ -3,21 +3,21 @@
 
 ## Overview
 
-This project is composed of code, control logic that run the code, pumps, and plumbing.  The purpose of the system is to use the sun to heat water.  At the center of the system is an insulated water tank, which serves as a thermal mass, with two heat exchangers.  The tank measures four feet on a side and holds about 4,000 pounds of water. A water pump, called the "solar pump" in the code, pushes water up to copper solar panels that are mounted on a south-facing roof.  There are temperature sensors in one of the panels, on the side of the tank, and in the spa.  When the code senses that the panels are warm enough, it turns on the solar pump, which causes the thermal mass to warm.
+This project is composed of code, control logic that run the code, pumps, and plumbing.  The purpose of the system is to use the sun to heat water.  At the center of the system is an insulated water tank, which serves as a thermal mass, with two heat exchangers.  The tank measures four feet on a side and holds about 4,000 pounds of water. A water pump, called the "solar pump", pushes water up to copper solar panels that are mounted on a south-facing roof.  There are temperature sensors in one of the panels, on the side of the tank, and in the spa.  When the code senses that the panels are warm enough, it turns on the solar pump, which causes the thermal mass to warm.
 
 The two heat exchangers are immersed in this thermal mass water.  One heat exchanger is made from 1" copper tubing and carries domestic water that is heated by passing through this heat exchanger.  The heated water then passes through a Takagi natural-gas fired flash heater before it is distributed for use in our home.  If the thermal mass is warm enough that it alone can heat the domestic hot water sufficiently, the controller turns off the Takagi.  Otherwise, the Takagi provides whatever increase in heating is needed. By heating the water before it passes through the Takagi, the Takagi will consume less natural gas.  I expect that from mid March through mid October, the Takagi will be off 99% of the time.
 
 The other heat exchanger that is immersed in the solar mass water is made from 1/2" stainless steel tubing and carries water from our spa.  A valve I added to the spa allows spa water to travel through this heat exchanger.  When the code detects that the spa is warm enough that it can be heated solely with the thermal mass, it disables the spa's own electric heater.  When the code senses that the spa is trying to turn on its own heater, i.e., that is is "calling for heat", the controller opens the valve, which allows the spa water to pass through the heat exchanger (and return to the spa several degrees warmer).
 
-The system also controls a recirculation pump that pushes water through the hot water pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.
+The system also controls a recirculation pump that pushes water through my homes hot water supply pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.  If the solar mass is warm enough that the controller has turned off the Takagi, the controller runs the recirculation pump at night as well.
 
 This diagram shows the thermal mass, the pump that pushes the water that comprises the thermal mass up to the panels, the panels themselves, and the return line that brings the heated water back to the thermal mass.  The blue dots show the location of temperature sensors.  Not shown are the heat exchangers, spa, etc.
 
 ![Thermal Mass + Solar Pump + Panels](https://github.com/user-attachments/assets/b67be9ec-b0fc-4acd-84d7-3c47ee1d3a05)
 
-This diagram shows the same thermal mass as above, but with the two heat exchangers, one for warming spa water and the other for heating domestic hot water.  In addition, it shows the recirculation pump that moves water through the hot water pipes to make hot water available quickly, and the Takagi natural-gas fired flash heater.  [Both diagrams used images partially generated with ChatGPT]
+This diagram shows the same thermal mass as above, but with the two heat exchangers, one for warming spa water and the other for heating domestic hot water.  In addition, it shows the recirculation pump that moves water through the hot water pipes to make hot water available quickly, and the Takagi natural-gas fired flash heater.  [Both diagrams used images generated with ChatGPT and subsequently edited with Apple Pages.]
 
-![Thermal Mass with Heat Exchangers, recirculation pumps, and Takagi](https://github.com/user-attachments/assets/81079631-a0b7-40d1-ad89-b135121fef97)
+![Thermal Mass with Heat Exchangers, recirculation pumps, and Takagi](https://github.com/user-attachments/assets/a92d53cd-6f23-4759-a6f4-394bb041586d)
 ## Telemetry
 
 The controller emits lines of text through a USB serial connection to a Mac mini.  Here are a few sample lines with a header that is emitted periodically.
@@ -35,7 +35,7 @@ The controller emits lines of text through a USB serial connection to a Mac mini
 
 ```
 ***
-This shows the date and time followed by the temperatures in Fahrenheit of the tank, two of the panels, and the spa.  There there are nine booleans: whether the spa's electric heater is enabled, whether the solar pump is on, whether the recirculation pump for domestic hot water is on, whether the Takagi is powered, whether the spa is calling for heat, whether the spa valve is open or closed, whether there's been a valve operation that timed out, and whether there is been some error in the way the valve API was called.
+This shows the date and time followed by the temperatures (in Fahrenheit) of the tank, two of the panels, and the spa.  There there are nine booleans: whether the spa's electric heater is enabled, whether the solar pump is on, whether the recirculation pump for domestic hot water is on, whether the Takagi is powered, whether the spa is calling for heat, whether the spa valve is open or closed, whether there's been a valve operation that timed out, and whether there is been some error in the way the valve API was called.
 
 This data is captured by the Python script "gobble_solarthermal.py" that runs on the Mac mini host (when I'm not connected via the Arduino IDE).  This script absorbs the emitted lines and sends them via ssh to bedichek.org, where they are appended to a file 'solarthermal.txt', which is included by Javascript.
 
