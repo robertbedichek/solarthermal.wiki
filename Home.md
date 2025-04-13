@@ -11,6 +11,8 @@ The other heat exchanger that is immersed in the solar mass water is made from 1
 
 The system also controls a recirculation pump that pushes water through the hot water pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.
 
+This diagram shows the thermal mass, the pump that pushes the water that comprises the thermal mass up to the panels, the panels themselves, and the return line that brings the heated water back to the thermal mass.  The blue dots show the location of temperature sensors.  Not shown are the heat exchangers, spa, etc.
+
 ![Thermal Mass + Solar Pump + Panels](https://github.com/user-attachments/assets/b67be9ec-b0fc-4acd-84d7-3c47ee1d3a05)
 
 ## Telemetry
