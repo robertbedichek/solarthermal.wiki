@@ -11,6 +11,8 @@ The other heat exchanger that is immersed in the solar mass water is made from 1
 
 The system also controls a recirculation pump that pushes water through the hot water pipes during the day and early evening.  This is a convenience as it means that hot water will be available more readily when needed.  It also saves water because little water needs to run before the hot water taps supply sufficiently warm water for use.
 
+![Thermal Mass + Solar Pump + Panels](https://github.com/user-attachments/assets/b67be9ec-b0fc-4acd-84d7-3c47ee1d3a05)
+
 ## Telemetry
 
 The controller emits lines of text through a USB serial connection to a Mac mini.  Here are a few sample lines with a header that is emitted periodically.
