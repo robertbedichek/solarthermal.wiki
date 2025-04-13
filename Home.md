@@ -120,6 +120,7 @@ Controller:
 8. Gikfun Screw Shield Expansion Board for Arduino UNO R3 EK7007
 9. 12 Positions 600V 15A Dual Row Screw Terminals Strip + Pre-Insulated Barrier Strips
 10. MAKERELE Outdoor Junction Box ABS Plastic Waterproof Universal Electrical Project Box Grey Enclosure with Transparent Cover 
+11. DriverGenius NT50 USB 2.0 Ethernet Extender Over Cat5e/Cat6/CAT7 - USB Network RJ45 Extender Repeater
 
 Modifications to the spa:
 
