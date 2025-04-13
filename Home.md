@@ -15,7 +15,7 @@ This diagram shows the thermal mass, the pump that pushes the water that compris
 
 ![Thermal Mass + Solar Pump + Panels](https://github.com/user-attachments/assets/b67be9ec-b0fc-4acd-84d7-3c47ee1d3a05)
 
-This diagram shows the same thermal mass as above, but with the two heat exchangers, one for warming spa water and the other for heating domestic hot water.  In addition, it shows the recirculation pump that moves water through the hot water pipes to make hot water available quickly, and the Takagi natural-gas fired flash heater.
+This diagram shows the same thermal mass as above, but with the two heat exchangers, one for warming spa water and the other for heating domestic hot water.  In addition, it shows the recirculation pump that moves water through the hot water pipes to make hot water available quickly, and the Takagi natural-gas fired flash heater.  [Both diagrams used images partially generated with ChatGPT]
 
 ![Thermal Mass with Heat Exchangers, recirculation pumps, and Takagi](https://github.com/user-attachments/assets/81079631-a0b7-40d1-ad89-b135121fef97)
 ## Telemetry
@@ -43,7 +43,7 @@ This data is captured by the Python script "gobble_solarthermal.py" that runs on
 
 ## Spa, Solar-Thermal Tank, and Solar-Thermal Panels
 
-This shows the spa, a Hotsprings Vanguard, in the foreground, the thermal mass after the first application of closed-cell spray-foam insulation, and the 1/2" PEX lines from the thermal mass's heat exchanger for the Spa.  This picture shows a test where a small DC pump took water from the spa, pumped it through the heat exchanger, and returned it to the spa.  This PEX lines were subsequently insulated and routed underneath the Epe decking between the spa and home.  I replaced the small pump with a valve as the spa's own recirculation pump created sufficient pressure to push the water through the heat exchanger.  This pump would push water through the small DC pump even when it was unpowered, so the system needed a valve in any case.
+This shows the spa, a Hotsprings Vanguard, in the foreground, the thermal mass after the first application of closed-cell spray-foam insulation, and the 1/2" PEX lines from the thermal mass's heat exchanger for the Spa.  This picture shows a test where a small DC pump took water from the spa, pumped it through the heat exchanger, and returned it to the spa.  This PEX lines were subsequently insulated and routed underneath the epe decking between the spa and home.  I replaced the small pump with a valve as the spa's own recirculation pump created sufficient pressure to push the water through the heat exchanger.  This pump would push water through the small DC pump even when it was unpowered, so the system needed a valve in any case.
 
 At the top of the frame, the thermal solar panels are visible.
 
@@ -51,7 +51,7 @@ At the top of the frame, the thermal solar panels are visible.
 
 ## The Controller
 
-The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first three analog inputs of the Arduino measure voltages from LM36 and LM337 temperature sensors.  The tank and spa sensors are LM36s and the panel is an LM337.  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) those in turn control 120VAC power to the solar pump, the recirculation pump, and the Takagi water heater.
+The core of the controller is a Sparkfun Arduino Redboard with Qwiic connectors for convenient connection to Qwiic peripherals.  The first four analog inputs of the Arduino measure voltages from LM36 temperature sensors (tank, spa, leftmost panel, and rightmost panel).  Digital inputs sense the four keys used for maintenance operations, whether the spa is calling for heat, and the position of the motorized valve added to the spa.  Digital outputs control three SSRs (solid state relays) those in turn control 120VAC power to the solar pump, the recirculation pump, and the Takagi water heater.
 
 Via the I2C interface, using the Qwiic connector system, the controller talks to an LCD text display (4x20 characters) and a relay board.  Also through I2C, but plugged directly into the Arduino, is an Adafruit DS3231 Real Time Clock.  The relay board has four relays, three of which are used in this design.  Relays two and three control the 12VDC power to the valve motor (a US Solid 1/2" stainless steel motorized ball valve).  Relay four, when energized, enables another 12VDC relay I added to the spa's controller that allows the spa to power its electric heater.  It does this by gating the 12VDC from the spa's controller to the spa's heavy-current relay that controls the 240VAC power to the spa's electric heater.  Thus, the changes to the spa were only in the low voltage section and the only modification to the spa's controller was to snip the low-voltage and low-current wire leading to the 12VDC coil of the spa's heater relay.
 
