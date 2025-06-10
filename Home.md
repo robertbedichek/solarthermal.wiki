@@ -155,6 +155,10 @@ I could find no schematic for the Sparkfun LCD, but here is a link to the Sparkf
 
 [SerLCD](https://www.sparkfun.com/sparkfun-20x4-serlcd-rgb-backlight-qwiic.html)
 
+This is the documentation for the real time clock I used for this controller:
+
+[Adafruit RTC](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-ds3231-precision-rtc-breakout.pdf)
+
 ## Resources
 
 0. Chemists at Polymer Composite Inc were incredibly helpful
