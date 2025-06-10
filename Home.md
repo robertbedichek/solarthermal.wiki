@@ -144,6 +144,9 @@ Spa heat exchanger, tank materials, and plumbing to the spa:
 
 <img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
 
+I could find no schematic for the Sparkfun LCD, but here is a link to the Sparkfun web page that describes it:
+
+[SerLCD](https://www.sparkfun.com/sparkfun-20x4-serlcd-rgb-backlight-qwiic.html)
 
 ## Resources
 
