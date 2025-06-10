@@ -140,6 +140,10 @@ Spa heat exchanger, tank materials, and plumbing to the spa:
 6. MAX BOND THIXOTROPIC from POLYMER COMPOSITES, INC
 7. Structural epoxy from POLYMER COMPOSITES, INC
 
+## Schematic Diagrams
+
+![Sparkfun Quad Relay Schematic](https://github.com/robertbedichek/solarthermal/blob/main/Qwiic_Quad_Relay_Schematic-v20.pdf)
+
 ## Resources
 
 0. Chemists at Polymer Composite Inc were incredibly helpful
