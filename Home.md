@@ -142,6 +142,13 @@ Spa heat exchanger, tank materials, and plumbing to the spa:
 
 ## Schematic Diagrams
 
+The controller board:
+
+<img width="1245" alt="image" src="https://github.com/user-attachments/assets/ff9a198d-407a-4668-8982-58b22b84a0e6" />
+
+
+The 4-relay board, two of which I used for this controller:
+
 <img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
 
 I could find no schematic for the Sparkfun LCD, but here is a link to the Sparkfun web page that describes it:
