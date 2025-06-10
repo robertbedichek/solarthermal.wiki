@@ -142,7 +142,8 @@ Spa heat exchanger, tank materials, and plumbing to the spa:
 
 ## Schematic Diagrams
 
-![Sparkfun Quad Relay Schematic](https://github.com/robertbedichek/solarthermal/blob/main/Qwiic_Quad_Relay_Schematic-v20.pdf)
+<img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
+
 
 ## Resources
 
