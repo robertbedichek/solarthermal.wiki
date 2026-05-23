@@ -15,3 +15,4 @@
 - [Contemplated Improvements](Contemplated-Improvements)
 - [Reflections](Reflections)
 - [History](History)
+- [Thanks](Thanks)
