@@ -1,6 +1,3 @@
-## Reflections
-
-## Problems
 
 The Sparkfun 4-relay board proved to have an unreliable 5VDC power supply.  I went through several of these before giving up and installing an external 12V-to-5VDC buck converter to generate reliable 5VDC for this relay board and other things. I do not believe I was abusing the relay board's power supply or anything else about it.  
 
