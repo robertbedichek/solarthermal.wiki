@@ -22,7 +22,7 @@ Modifications to the spa:
 1. U.S. Solid Motorized Ball Valve- 1/2" Stainless Steel Electrical Ball Valve with Full Port, 9-24V DC and 5 Wire Setup
 2. DPDT Signal Relay Module, 12Vdc, RY12W-K Relay (zip-tied inside of the spa's controller, to allow the solar-thermal controller to enable and disable the spa's electric heater
 3. 1/2" PEX-A tubing
-4. Stainless steel hose clamps ([Hose Clamp- Qibaok 120 PCS Stainless Steel Hose Clamps Assortment Kit 1/4''–1-1/2'' Worm Gear Clamps for Fuel Line, Plumbing, Automotive, Mechanical Applications, Pipe, Tube, Radiator, Garden](https://www.amazon.com/dp/B0C24M2PJJ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1)
+4. Stainless steel hose clamps (Hose Clamp- Qibaok 120 PCS Stainless Steel Hose Clamps Assortment Kit 1/4''–1-1/2'' Worm Gear Clamps for Fuel Line, Plumbing, Automotive, Mechanical Applications, Pipe, Tube, Radiator, Garden (https://www.amazon.com/dp/B0C24M2PJJ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1)
 5. 1" vinyl tubing (from ACE Hardware)
 
 Spa heat exchanger, tank materials, and plumbing to the spa:
