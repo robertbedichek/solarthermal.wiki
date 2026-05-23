@@ -2,6 +2,8 @@
 
 ## Tank Refinishing
 
+The tank had many leaks.  I believe that these were the result of the stick welding used by the firm that fabricated the tank.  This welding was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water that the tank holds, caused many seeps, or slow leaks.  In late 2024, I removed the insulation and heat exchangers and refinished the tank.  I welded new sections in some places, but there were too many leaks to fix that way.  I turned to using epoxy and had to go through several different types of epoxy and several passes of application.  The epoxy should protect the (damaged) stainless steel from further corrosion.  In addition, I installed an active (i.e., powered) cathodic protection device and added an anti-corrosion additive to the thermal mass water.
+
 ![Tank without heat exchangers, before epoxy](https://github.com/user-attachments/assets/b7a09a4e-818c-41c3-a533-83fbdbb54efa)
 
 ![Tank after refinishing, before insulation](https://github.com/user-attachments/assets/3649a3bb-68cb-46c1-bffb-9e1ace458295)
