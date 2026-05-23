@@ -15,5 +15,6 @@
 - [Contemplated Improvements](Contemplated-Improvements)
 - [Reflections](Reflections)
 - [History](History)
+- [Tank Refinishing and other Pictures](Pictures)
 - [Thanks](Thanks)
 - [Details](Details)
