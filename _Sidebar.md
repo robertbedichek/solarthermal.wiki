@@ -5,6 +5,7 @@
 #### Current System
 
 - [System Description](System-Description)
+- [Spa, Solar-Thermal Tank, and Solar-Thermal Panels]
 - [Performance Monitoring](Performance-Monitoring)
 - [Bill of Materials](Bill-of-Materials)
 
