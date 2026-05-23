@@ -16,4 +16,4 @@
 - [History](History)
 - [Tank Refinishing and other Pictures](Pictures)
 - [Thanks](Thanks)
-- [Details](Details)
+- [Wiring Details](Details)
