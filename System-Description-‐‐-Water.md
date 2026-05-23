@@ -1,4 +1,4 @@
-## System Description
+
 
 At the center of the system is an insulated water tank, which serves as a thermal mass, with two heat exchangers.  The tank measures four feet on a side and holds about 4,000 pounds of water. A water pump, called the "solar pump", pushes water up to copper solar panels that are mounted on a south-facing roof.  There are temperature sensors in one of the panels, on the side of the tank, and in the spa.  When the code senses that the panels are warm enough, it turns on the solar pump, which causes the thermal mass to warm.
 
@@ -16,7 +16,7 @@ This diagram shows the same thermal mass as above, but with the two heat exchang
 
 ![Thermal Mass with Heat Exchangers, recirculation pumps, and Takagi](https://github.com/user-attachments/assets/a92d53cd-6f23-4759-a6f4-394bb041586d)
 
-## Spa Pictures
+## Keeping The Spa Water Warm
 
 This image shows:
 
