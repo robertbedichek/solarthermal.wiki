@@ -21,3 +21,23 @@ This image shows the solar-thermal controller.  The display indicates:
 The red LED on the upper left is part of the opto-isolator for the "calling for heat" signal. I used an opto-isolator to ensure that the grounds of the controller and the spa were not shared and could be at different potentials.  The blue CAT5 on the left connects this controller to the modifications in the spa's controller (see image of the spa).  The black dongle on the right of the frame connects a pair of long-distance USB transceivers to allow me to debug and monitor this controller from a Mac mini in another part of my home more suited to housing sensitive electronics.
 
 ![](https://github.com/user-attachments/assets/570b2c90-aab1-4158-b577-85fc7940a3a2)
+
+
+## Schematic Diagrams
+
+The controller board:
+
+<img width="1245" alt="image" src="https://github.com/user-attachments/assets/ff9a198d-407a-4668-8982-58b22b84a0e6" />
+
+
+The 4-relay board, two of which I used for this controller:
+
+<img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
+
+I could find no schematic for the Sparkfun LCD, but here is a link to the Sparkfun web page that describes it:
+
+[SerLCD](https://www.sparkfun.com/sparkfun-20x4-serlcd-rgb-backlight-qwiic.html)
+
+This is the documentation for the real time clock I used for this controller:
+
+[Adafruit RTC](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-ds3231-precision-rtc-breakout.pdf)
