@@ -16,3 +16,4 @@
 - [Reflections](Reflections)
 - [History](History)
 - [Thanks](Thanks)
+- [Details](Details)
