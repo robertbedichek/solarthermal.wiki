@@ -4,8 +4,8 @@
 
 #### Current System
 
-- [System Description](System-Description)
-- [Hot Water](Hot-Water)
+- [System Description - Water](System-Description)
+- [System Description - Electronics](Electronics)
 - [Performance Monitoring](Performance-Monitoring)
 - [Bill of Materials](Bill-of-Materials)
 
