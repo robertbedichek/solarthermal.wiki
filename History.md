@@ -6,7 +6,7 @@ The system also has a pair of motorized three-way valves that allow the solar pa
 
 In late 2024 I constructed a better roof for the thermal mass and before installing it, I checked for leaks in the tank.
 
-The tank had many leaks.  I believe that these were the result of the stick welding used by the firm that fabricated the tank.  This welding was done improperly, with too much heat, that drove the chromium out of the stainless steel.  Over the years, this weakness, combined with the hot water that the tank holds, caused many seeps, or slow leaks.  In late 2024, I removed the insulation and heat exchangers and refinished the tank.  I welded new sections in some places, but there were too many leaks to fix that way.  I turned to using epoxy and had to go through several different types of epoxy and several passes of application.  The epoxy should protect the (damaged) stainless steel from further corrosion.  In addition, I installed an active (i.e., powered) cathodic protection device and added an anti-corrosion additive to the thermal mass water.
+
 
 I did not re-install the floor-heating heat exchanger, but did install a new stainless steel tube to form a heat exchanger for the spa.  I placed that heat exchanger's ports at the top of the tank on the side closest to the spa.  By being on the top, they are just above the water line so that if there is a leak between the inside of the tank and the outside, where these water lines go through the tank, it won't matter because the tank water level will be slightly lower than where these penetrations are.
 
