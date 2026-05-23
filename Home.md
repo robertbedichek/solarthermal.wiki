@@ -7,25 +7,6 @@
 
 
 
-## Schematic Diagrams
-
-The controller board:
-
-<img width="1245" alt="image" src="https://github.com/user-attachments/assets/ff9a198d-407a-4668-8982-58b22b84a0e6" />
-
-
-The 4-relay board, two of which I used for this controller:
-
-<img width="1018" alt="image" src="https://github.com/user-attachments/assets/cdcddd2d-9091-441a-8b22-53b7c81f620b" />
-
-I could find no schematic for the Sparkfun LCD, but here is a link to the Sparkfun web page that describes it:
-
-[SerLCD](https://www.sparkfun.com/sparkfun-20x4-serlcd-rgb-backlight-qwiic.html)
-
-This is the documentation for the real time clock I used for this controller:
-
-[Adafruit RTC](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-ds3231-precision-rtc-breakout.pdf)
-
 ## Resources
 
 0. Chemists at Polymer Composite Inc were incredibly helpful
